@@ -1,6 +1,8 @@
 # esp32-container
 
-Entorno de desarrollo para ESP32 usando Docker + VS Code Dev Containers. Incluye ESP-IDF v5.5 preconfigurado y listo para usar sin necesidad de instalar nada directamente en tu máquina.
+Entorno de desarrollo para diversos ESP32 usando Docker + VS Code Dev Containers (Extensión de Visual Studio Code). Esto nace debido a la complicación de generar un ambiente de desarrollo para dispositivos ESP32, muchas configuraciones de PATHS y ESP-IDF que resultaban un poco engorroso. 
+
+Este repositorio incluye ESP-IDF v5.5 y las extensiones VSCODE necesarias, listo para usar sin necesidad de instalar nada directamente en tu máquina.
 
 ---
 
@@ -53,7 +55,7 @@ which xtensa-esp-elf-gcc
 
 ## Abrir proyectos con el Workspace
 
-El repositorio incluye el archivo `esp32.code-workspace` que permite abrir todos los proyectos juntos en VS Code con la configuración correcta de ESP-IDF.
+El repositorio incluye el archivo `esp32.code-workspace` que permite abrir todos los proyectos en VS Code con la configuración correcta de ESP-IDF. Todos los proyectos dentro de este entorno puede abrirse de forma independiente y utilizar la configuración del entorno Docker.
 
 Para usarlo:
 
@@ -164,18 +166,22 @@ esp32-container/
 
 ## Atajos de teclado
 
+En el archivo `.vscode/task.json` se declaran diversas tareas con el objetivo de automatizar el uso de estas y mediante atajos se pueden ejecutar directamente desde el teclado:
+
 | Tecla | Acción |
 |-------|--------|
-| `F1` | Build Project |
-| `F2` | Flash and Monitor |
-| `F3` | Monitor serial |
-| `F4` | Clean Project |
+| `F2` | Build Project |
+| `F3` | Flash and Monitor |
+| `F4` | Monitor serial |
+| `F5` | Clean Project |
 
-> Los atajos deben configurarse en el `keybindings.json` global de VS Code (`Cmd+Shift+P → Open Keyboard Shortcuts JSON`).
+> Importante: Los atajos deben configurarse en el `keybindings.json` global de VS Code (`Cmd+Shift+P → Open Keyboard Shortcuts JSON`).
 
 ---
 
 ## Entorno
+
+Versiones de los componentes utilizados en el proyecto:
 
 | Componente | Versión |
 |-----------|---------|
