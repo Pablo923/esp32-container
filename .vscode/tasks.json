@@ -1,0 +1,108 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Project",
+            "type": "shell",
+            "command": "cd ${workspaceFolder}/${input:project} && idf.py build",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Flash Project",
+            "type": "shell",
+            "command": "cd ${workspaceFolder}/${input:project} && idf.py -p ${input:port} flash",
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Flash and Monitor",
+            "type": "shell",
+            "command": "cd ${workspaceFolder}/${input:project} && idf.py -p ${input:port} flash monitor",
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Monitor",
+            "type": "shell",
+            "command": "cd ${workspaceFolder}/${input:project} && idf.py -p ${input:port} monitor",
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Clean Project",
+            "type": "shell",
+            "command": "cd ${workspaceFolder}/${input:project} && idf.py fullclean",
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Set Target",
+            "type": "shell",
+            "command": "cd ${workspaceFolder}/${input:project} && idf.py set-target ${input:target}",
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "project",
+            "type": "pickString",
+            "description": "Selecciona el proyecto",
+            "options": [
+                "blinky"
+            ]
+        },
+        {
+            "id": "port",
+            "type": "pickString",
+            "description": "Selecciona el puerto serial",
+            "options": [
+                "/dev/ttyUSB0",
+                "/dev/ttyUSB1",
+                "/dev/ttyACM0",
+                "/dev/ttyACM1"
+            ]
+        },
+        {
+            "id": "target",
+            "type": "pickString",
+            "description": "Selecciona el target",
+            "options": [
+                "esp32",
+                "esp32s3",
+                "esp32s2",
+                "esp32c3",
+                "esp32c6",
+                "esp32h2"
+            ]
+        }
+    ]
+}

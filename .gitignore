@@ -1,0 +1,23 @@
+# Build outputs
+**/build/
+**/dist/
+
+# ESP-IDF generated
+**/sdkconfig
+**/sdkconfig.old
+**/dependencies.lock
+**/managed_components/
+
+# Python
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+
+# VS Code
+.vscode/ipch/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
